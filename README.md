@@ -97,12 +97,14 @@ These do not map cleanly onto a `TextView` / `Spanned` model and degrade to plai
 ## Building from source
 
 ```sh
-dotnet build                       # all platforms (Windows TFM only builds on Windows)
+dotnet build                       # all platforms
 dotnet build -f net10.0-android    # a single target
-dotnet pack -c Release             # produce the NuGet package
+dotnet pack -c Release             # produce the NuGet package (all four platforms)
 ```
 
-> **Note:** the `net10.0-windows` target only builds on a Windows host. The Windows rendering path should be compiled and smoke-tested on Windows before release.
+The `net10.0-windows` target builds on macOS/Linux as well, via `<EnableWindowsTargeting>true</EnableWindowsTargeting>` (it compiles against the Windows reference assemblies).
+
+> **Note:** cross-compiled Windows binaries are not runtime-tested by the build. The Windows rendering path should still be smoke-tested on an actual Windows host before release.
 
 ## License
 
